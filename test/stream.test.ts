@@ -153,6 +153,15 @@ describe('streaming', () => {
         expect(p.peek()).toEqual('<p>a ** b and [brackets</p>\n');
     })
 
+    it('keeps multiplication signs literal across chunks and at close', () => {
+        const p = createParser();
+        p.push('2 *');
+        p.push(' 3 *');
+        p.push(' 4');
+        const expected = '<p>2 * 3 * 4</p>\n';
+        expect([p.peek(), p.end()]).toEqual([expected, expected]);
+    })
+
     it('peek speculation never leaks into stable output', () => {
         const p = createParser();
         p.push('2 * 3');

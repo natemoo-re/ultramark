@@ -83,6 +83,11 @@ describe('inline', () => {
         expect(parse(`This is *italic* text.`)).toEqual('<p>This is <em>italic</em> text.</p>\n')
     })
 
+    it('does not open emphasis before whitespace', () => {
+        expect(parse('2 * 3 * 4')).toEqual('<p>2 * 3 * 4</p>\n')
+        expect(parse('a ** b ** c ***\td*** and *two words*')).toEqual('<p>a ** b ** c ***\td*** and <em>two words</em></p>\n')
+    })
+
     it('strong', () => {
         expect(parse(`This is **bold** text.`)).toEqual('<p>This is <strong>bold</strong> text.</p>\n')
     })
