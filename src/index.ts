@@ -39,7 +39,7 @@ const inline = (s: string): string => {
       return pre + keep(`<a href="${u}">${u}</a>`) + trail;
     })
     // emphasis — `*` only (subset call: `_` is literal, snake_case is safe)
-    .replace(/(\*{1,3})([^*]+)\1/g, (_, m, t) =>
+    .replace(/(\*{1,3})([^\s*][^*]*)\1/g, (_, m, t) =>
       m[2] ? `<strong><em>${t}</em></strong>` : m[1] ? `<strong>${t}</strong>` : `<em>${t}</em>`
     )
     .replace(/~~([^~]+)~~/g, '<del>$1</del>');
