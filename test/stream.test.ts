@@ -5,6 +5,7 @@ const corpus = [
     `# Title\n\nA paragraph with **bold** and *italic*.\n\n- a\n- b\n  - c\n\n> quote\n\n\`\`\`js\ncode();\n\`\`\`\n`,
     `| a | b |\n|---|---|\n| 1 | 2 |\n\ntail`,
     `1. one\n2. two\n\n---\n\ntext with [a link](https://example.com) and https://bare.url\n`,
+    `See (https://example.com/a_(b)).\n\nhttps://example.com/a(b(c))/d(e)?q=1`,
     `no trailing newline`,
     `> multi\n> line\n> quote\n\`\`\`\nfence right after\n\`\`\``,
 ];

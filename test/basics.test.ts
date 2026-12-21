@@ -118,4 +118,15 @@ describe('inline', () => {
     it('bare URLs autolink', () => {
         expect(parse(`see https://example.com/a?b=1.`)).toEqual('<p>see <a href="https://example.com/a?b=1">https://example.com/a?b=1</a>.</p>\n')
     })
+
+    it('keeps balanced parentheses in bare URLs but not surrounding punctuation', () => {
+        const url = 'https://example.com/a_(b)'
+        expect(parse(url + '.')).toEqual(`<p><a href="${url}">${url}</a>.</p>\n`)
+        expect(parse(`(${url}).`)).toEqual(`<p>(<a href="${url}">${url}</a>).</p>\n`)
+    })
+
+    it('keeps the rest of a bare URL after nested parentheses', () => {
+        const url = 'https://example.com/a(b(c))/d(e)?q=1'
+        expect(parse(url)).toEqual(`<p><a href="${url}">${url}</a></p>\n`)
+    })
 })
