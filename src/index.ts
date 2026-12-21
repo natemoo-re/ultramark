@@ -33,10 +33,15 @@ const inline = (s: string): string => {
         : keep(`<a href="${url(u)}">`) + t + keep('</a>')
     )
     // bare URLs
-    .replace(/(^|[\s(])(https?:\/\/[^\s<)"']+)/g, (_, pre, u) => {
-      const trail = (u.match(/[.,;:!?]+$/) || [''])[0];
-      u = u.slice(0, u.length - trail.length);
-      return pre + keep(`<a href="${u}">${u}</a>`) + trail;
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)"'][^\s<"']*)/g, (_, pre, u) => {
+      // A closing parenthesis belongs to the surrounding prose only if unmatched.
+      let depth = 0, end = 0;
+      for (; end < u.length; end++) {
+        if (u[end] === '(') depth++;
+        if (u[end] === ')' && --depth < 0) break;
+      }
+      const link = u.slice(0, end).replace(/[.,;:!?]+$/, '');
+      return pre + keep(`<a href="${link}">${link}</a>`) + u.slice(link.length);
     })
     // emphasis — `*` only (subset call: `_` is literal, snake_case is safe)
     .replace(/(\*{1,3})([^*]+)\1/g, (_, m, t) =>
